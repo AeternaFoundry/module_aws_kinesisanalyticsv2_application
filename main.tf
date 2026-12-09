@@ -260,5 +260,14 @@ resource "aws_kinesisanalyticsv2_application" "kinesisanalyticsv2_applications" 
       log_stream_arn = cloudwatch_logging_options.value.log_stream_arn
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
